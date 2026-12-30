@@ -4,16 +4,18 @@ Scraper registry — add new scrapers here to make them auto-discoverable.
 from scrapers.base import BaseScraper, ScrapedJob
 from scrapers.efinancialcareers import EFinancialCareersScraper
 from scrapers.indeed_ch import IndeedChScraper
-from scrapers.jobscout24 import JobScout24Scraper
 from scrapers.jobs_ch import JobsChScraper
+from scrapers.jobscout24 import JobScout24Scraper
 from scrapers.jobup_ch import JobupChScraper
 from scrapers.linkedin_rss import LinkedInRssScraper
 from scrapers.michael_page import MichaelPageScraper
 from scrapers.swissdevjobs import SwissDevJobsScraper
+from scrapers.thejobsapi import TheJobsApiScraper
 from scrapers.zuri_jobs import ZuriJobsScraper
 
 # Map source name → scraper class
 SCRAPER_REGISTRY: dict[str, type[BaseScraper]] = {
+    "thejobsapi.com": TheJobsApiScraper,
     "jobs.ch": JobsChScraper,
     "jobscout24.ch": JobScout24Scraper,
     "swissdevjobs.ch": SwissDevJobsScraper,
@@ -25,11 +27,22 @@ SCRAPER_REGISTRY: dict[str, type[BaseScraper]] = {
     "michael-page.ch": MichaelPageScraper,
 }
 
-ALL_SOURCES = list(SCRAPER_REGISTRY.keys())
+# Keep the default search Swiss. Other countries require an explicit --source.
+ALL_SOURCES = [name for name in SCRAPER_REGISTRY if name != "thejobsapi.com"]
 
 __all__ = [
-    "BaseScraper", "ScrapedJob", "SCRAPER_REGISTRY", "ALL_SOURCES",
-    "JobsChScraper", "JobScout24Scraper", "SwissDevJobsScraper", "IndeedChScraper",
-    "JobupChScraper", "ZuriJobsScraper", "EFinancialCareersScraper",
-    "LinkedInRssScraper", "MichaelPageScraper",
+    "ALL_SOURCES",
+    "SCRAPER_REGISTRY",
+    "BaseScraper",
+    "EFinancialCareersScraper",
+    "IndeedChScraper",
+    "JobScout24Scraper",
+    "JobsChScraper",
+    "JobupChScraper",
+    "LinkedInRssScraper",
+    "MichaelPageScraper",
+    "ScrapedJob",
+    "SwissDevJobsScraper",
+    "TheJobsApiScraper",
+    "ZuriJobsScraper",
 ]

@@ -396,6 +396,12 @@ reported as a failure rather than as an empty result: the CLI lists it under
 
 ## Adapting to Your Country
 
+For a US search, you can already use the free daily feed from The [Jobs API](https://thejobsapi.com/docs). It contains 500 US postings across all roles and requires no key. The CLI searches titles and accepts a city. Use an empty location for nationwide results because the CLI defaults to Zürich.
+
+```bash
+sjh search "engineer" --location "" --source thejobsapi.com
+```
+
 The scraper layer is the only country-specific part. Here's what to change:
 
 ### 1. Add a scraper
